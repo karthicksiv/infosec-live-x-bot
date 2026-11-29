@@ -191,6 +191,11 @@
    "done": true,
    "title": "Tonkeeper (Keeper) for macOS exposed seed phrases to any local app",
    "at": "2026-11-28T14:16:52Z"
+  },
+  "telegram:130": {
+   "done": true,
+   "title": "WP Rocket unauthenticated RCE exploited in the wild (CVE-2026-125812)",
+   "at": "2026-11-29T19:23:53Z"
   }
  }
 }
