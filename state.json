@@ -196,6 +196,11 @@
    "done": true,
    "title": "WP Rocket unauthenticated RCE exploited in the wild (CVE-2026-125812)",
    "at": "2026-11-29T19:23:53Z"
+  },
+  "telegram:131": {
+   "done": true,
+   "title": "easyDNS breach: customer AWS keys stolen and abused",
+   "at": "2026-11-30T09:17:45Z"
   }
  }
 }
