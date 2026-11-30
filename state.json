@@ -211,6 +211,11 @@
    "done": true,
    "title": "React2Keys: AI-automated React2Shell campaign steals secrets and wallet keys from 400 orgs",
    "at": "2026-11-30T13:20:03Z"
+  },
+  "telegram:134": {
+   "done": true,
+   "title": "Rejetto HFS session forgery to RCE now exploited (CVE-2026-61500)",
+   "at": "2026-11-30T21:24:50Z"
   }
  }
 }
