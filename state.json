@@ -226,6 +226,11 @@
    "done": true,
    "title": "Movable Type mt-wizard.cgi unauthenticated RCE exploited (CVE-2026-125615)",
    "at": "2026-12-01T04:22:40Z"
+  },
+  "telegram:137": {
+   "done": true,
+   "title": "Cacti 4HTTP2ROOT zero-day under active exploitation attempts",
+   "at": "2026-12-01T11:20:21Z"
   }
  }
 }
