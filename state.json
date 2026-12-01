@@ -216,6 +216,11 @@
    "done": true,
    "title": "Rejetto HFS session forgery to RCE now exploited (CVE-2026-61500)",
    "at": "2026-11-30T21:24:50Z"
+  },
+  "telegram:135": {
+   "done": true,
+   "title": "Cosmos Hub halts chain for emergency security patch",
+   "at": "2026-12-01T03:21:23Z"
   }
  }
 }
