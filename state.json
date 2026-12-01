@@ -221,6 +221,11 @@
    "done": true,
    "title": "Cosmos Hub halts chain for emergency security patch",
    "at": "2026-12-01T03:21:23Z"
+  },
+  "telegram:136": {
+   "done": true,
+   "title": "Movable Type mt-wizard.cgi unauthenticated RCE exploited (CVE-2026-125615)",
+   "at": "2026-12-01T04:22:40Z"
   }
  }
 }
