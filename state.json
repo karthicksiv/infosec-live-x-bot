@@ -231,6 +231,11 @@
    "done": true,
    "title": "Cacti 4HTTP2ROOT zero-day under active exploitation attempts",
    "at": "2026-12-01T11:20:21Z"
+  },
+  "telegram:138": {
+   "done": true,
+   "title": "Chrome 158 update fixes 229 security bugs, 21 rated Critical",
+   "at": "2026-12-02T03:23:02Z"
   }
  }
 }
