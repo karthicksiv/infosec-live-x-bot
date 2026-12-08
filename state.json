@@ -236,6 +236,21 @@
    "done": true,
    "title": "Chrome 158 update fixes 229 security bugs, 21 rated Critical",
    "at": "2026-12-02T03:23:02Z"
+  },
+  "telegram:139": {
+   "done": true,
+   "title": "ApeChain bug minted 268M fake APE and drained 138M real APE (~$9.9M) from the Ethereum bridge",
+   "at": "2026-12-08T23:33:25Z"
+  },
+  "telegram:140": {
+   "done": true,
+   "title": "Veeam Service Provider Console flaws now exploited in the wild",
+   "at": "2026-12-08T23:33:26Z"
+  },
+  "telegram:141": {
+   "done": true,
+   "title": "TeamCity auth bypass CVE-2026-136858 under attack, lets attackers hijack build agents and secrets",
+   "at": "2026-12-08T23:33:27Z"
   }
  }
 }
