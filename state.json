@@ -266,6 +266,21 @@
    "done": true,
    "title": "Exchange zero-day CVE-2026-145693 exploited through crafted emails, no patch yet",
    "at": "2026-12-08T23:33:42Z"
+  },
+  "telegram:145": {
+   "done": true,
+   "title": "Latitude[.]sh security incident: VMs shut down, customers told to rotate root passwords, SSH keys and secrets",
+   "at": "2026-12-08T23:35:45Z"
+  },
+  "telegram:146": {
+   "done": true,
+   "title": "Apereo CAS RCE exploited to steal about 9,000 MFA seeds and SSO signing keys",
+   "at": "2026-12-08T23:35:46Z"
+  },
+  "telegram:147": {
+   "done": true,
+   "title": "HashiCorp CI breach: pause automatic Terraform, provider and Vault upgrades",
+   "at": "2026-12-08T23:35:47Z"
   }
  }
 }
