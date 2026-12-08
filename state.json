@@ -281,6 +281,11 @@
    "done": true,
    "title": "HashiCorp CI breach: pause automatic Terraform, provider and Vault upgrades",
    "at": "2026-12-08T23:35:47Z"
+  },
+  "telegram:148": {
+   "done": true,
+   "title": "UNVERIFIED: Rumors of a Cloudflare hack spreading on X",
+   "skipped": "score below 7"
   }
  }
 }
