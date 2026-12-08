@@ -251,6 +251,21 @@
    "done": true,
    "title": "TeamCity auth bypass CVE-2026-136858 under attack, lets attackers hijack build agents and secrets",
    "at": "2026-12-08T23:33:27Z"
+  },
+  "telegram:142": {
+   "done": true,
+   "title": "Hydration drained of ~$2.23M through a Frontier EVM bug that lets anyone act as address(0)",
+   "at": "2026-12-08T23:33:40Z"
+  },
+  "telegram:143": {
+   "done": true,
+   "title": "Chrome will distrust ECDSA P-256 CA keys on March 15, 2027 after AI-found cryptography weaknesses",
+   "at": "2026-12-08T23:33:41Z"
+  },
+  "telegram:144": {
+   "done": true,
+   "title": "Exchange zero-day CVE-2026-145693 exploited through crafted emails, no patch yet",
+   "at": "2026-12-08T23:33:42Z"
   }
  }
 }
