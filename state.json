@@ -321,6 +321,11 @@
    "done": true,
    "title": "Linux kernel BPF reuseport local root bug now exploited (CVE-2026-52910)",
    "at": "2026-12-09T21:26:04Z"
+  },
+  "telegram:156": {
+   "done": true,
+   "title": "HashiCorp confirms breach of HCP Terraform cloud, service suspended",
+   "at": "2026-12-09T23:26:31Z"
   }
  }
 }
