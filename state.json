@@ -296,6 +296,11 @@
    "done": true,
    "title": "NVIDIA GPU driver flaws exploited to break out of containers at NHN Cloud",
    "at": "2026-12-09T04:24:32Z"
+  },
+  "telegram:151": {
+   "done": true,
+   "title": "Ethereum Foundation: treat the BN254 curve as insecure",
+   "at": "2026-12-09T05:23:31Z"
   }
  }
 }
