@@ -316,6 +316,11 @@
    "done": true,
    "title": "Cisco Secure Email Gateway root RCE via crafted email exploited (CVE-2026-131530)",
    "at": "2026-12-09T18:26:00Z"
+  },
+  "telegram:155": {
+   "done": true,
+   "title": "Linux kernel BPF reuseport local root bug now exploited (CVE-2026-52910)",
+   "at": "2026-12-09T21:26:04Z"
   }
  }
 }
