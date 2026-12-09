@@ -301,6 +301,11 @@
    "done": true,
    "title": "Ethereum Foundation: treat the BN254 curve as insecure",
    "at": "2026-12-09T05:23:31Z"
+  },
+  "telegram:152": {
+   "done": true,
+   "title": "NemesIIS (CVE-2026-142748): IIS and ASP[.]NET pre-auth RCE now exploited in the wild",
+   "at": "2026-12-09T09:22:07Z"
   }
  }
 }
