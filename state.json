@@ -291,6 +291,11 @@
    "done": true,
    "title": "Chrome 159 stable fixes 273 security bugs, 6 Critical",
    "at": "2026-12-09T01:21:19Z"
+  },
+  "telegram:150": {
+   "done": true,
+   "title": "NVIDIA GPU driver flaws exploited to break out of containers at NHN Cloud",
+   "at": "2026-12-09T04:24:32Z"
   }
  }
 }
