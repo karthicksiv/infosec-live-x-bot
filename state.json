@@ -306,6 +306,16 @@
    "done": true,
    "title": "NemesIIS (CVE-2026-142748): IIS and ASP[.]NET pre-auth RCE now exploited in the wild",
    "at": "2026-12-09T09:22:07Z"
+  },
+  "telegram:153": {
+   "done": true,
+   "title": "F5 BIG-IP APM zero-day RCE exploited (CVE-2026-145717)",
+   "at": "2026-12-09T18:25:59Z"
+  },
+  "telegram:154": {
+   "done": true,
+   "title": "Cisco Secure Email Gateway root RCE via crafted email exploited (CVE-2026-131530)",
+   "at": "2026-12-09T18:26:00Z"
   }
  }
 }
