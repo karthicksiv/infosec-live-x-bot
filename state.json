@@ -336,6 +336,11 @@
    "done": true,
    "title": "Palo Alto PAN-OS SAML signature flaw exploited (CVE-2026-0342)",
    "at": "2026-12-10T15:23:57Z"
+  },
+  "telegram:159": {
+   "done": true,
+   "title": "Fivetran Terraform provider and go-fivetran CI compromise, signing key likely stolen",
+   "at": "2026-12-10T16:19:24Z"
   }
  }
 }
