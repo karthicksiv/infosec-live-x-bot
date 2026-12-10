@@ -73,7 +73,8 @@ footer .by svg{height:30px;width:auto;display:block}
 <script>
 // Make the text fit: the headline in 3 lines or fewer, then the two columns in the room that is left.
 // If a column is still too long at the smallest size, it is cut at a full line.
-(function () {
+// The text has its true size only when the font is loaded, so the fit starts after that.
+function fit() {
   var h1 = document.querySelector('h1'), facts = document.querySelector('.facts');
   var ps = Array.prototype.slice.call(facts.querySelectorAll('p'));
   var lineHeight = function (e) { return parseFloat(getComputedStyle(e).lineHeight); };
@@ -89,7 +90,8 @@ footer .by svg{height:30px;width:auto;display:block}
     var n = Math.max(1, Math.floor(room(p) / lineHeight(p)));
     p.style.webkitLineClamp = n; p.style.maxHeight = (n * lineHeight(p)) + 'px';
   });
-})();
+}
+document.fonts.load('600 88px Figtree').then(fit, fit);
 </script></body></html>
 """
 

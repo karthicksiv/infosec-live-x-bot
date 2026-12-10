@@ -359,6 +359,8 @@ def make_card(alert, publish):
         git("add", "cards/" + name)
         if subprocess.run(["git", "-C", str(HERE), "diff", "--cached", "--quiet"]).returncode:
             git("commit", "-q", "-m", "Add alert card " + name)
+        # Take in a push that someone made during this run, or the push fails.
+        git("pull", "-q", "--rebase", "--autostash")
         git("push", "-q")
         address = raw_base() + "/cards/" + name
         wait_for(address)
