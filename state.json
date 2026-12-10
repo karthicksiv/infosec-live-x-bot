@@ -341,6 +341,11 @@
    "done": true,
    "title": "Fivetran Terraform provider and go-fivetran CI compromise, signing key likely stolen",
    "at": "2026-12-10T16:19:24Z"
+  },
+  "telegram:160": {
+   "done": true,
+   "title": "Microsoft IIS zero-day CVE-2026-105519 exploited, emergency patch out",
+   "at": "2026-12-10T20:24:32Z"
   }
  }
 }
