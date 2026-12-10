@@ -331,6 +331,11 @@
    "done": true,
    "title": "FortiManager and FortiAnalyzer auth bypass exploited in the wild (CVE-2026-147577)",
    "at": "2026-12-10T12:21:40Z"
+  },
+  "telegram:158": {
+   "done": true,
+   "title": "Palo Alto PAN-OS SAML signature flaw exploited (CVE-2026-0342)",
+   "at": "2026-12-10T15:23:57Z"
   }
  }
 }
