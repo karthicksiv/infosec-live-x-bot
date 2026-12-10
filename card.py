@@ -44,9 +44,7 @@ body{background:#000;color:#fff;font-family:Figtree,sans-serif;-webkit-font-smoo
 .mark path{fill:#0e0e10}
 .card{position:absolute;left:16px;right:0;top:0;bottom:0;padding:56px 76px 50px 72px;display:flex;flex-direction:column}
 header{display:flex;justify-content:space-between;align-items:center;height:52px;flex:none}
-.brand{display:flex;align-items:center;gap:16px;font-weight:700;font-size:36px;letter-spacing:-0.6px}
-.brand svg{width:40px;height:40px}
-.brand path{fill:#fff}
+.brand svg{height:40px;width:auto;display:block}
 .when{font-size:25px;font-weight:500;color:#8d8d96}
 .sev{margin-top:50px;display:flex;align-items:baseline;gap:20px;font-size:42px;line-height:1;font-weight:800;letter-spacing:3px;color:var(--sev);flex:none}
 .sev .score{font-weight:600;letter-spacing:-0.5px;color:#fff}
@@ -55,20 +53,18 @@ h1{margin-top:22px;font-weight:600;font-size:88px;line-height:1.07;letter-spacin
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:28px;flex:1 1 0;min-height:0;overflow:hidden}
 .facts h2{font-size:25px;line-height:32px;font-weight:600;color:#8d8d96}
 .facts p{margin-top:8px;font-size:29px;line-height:1.38;font-weight:450;color:#d9d9de;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical}
-footer{display:flex;justify-content:space-between;align-items:center;height:40px;margin-top:24px;flex:none;font-size:25px;color:#8d8d96;font-weight:500}
-footer .by{display:flex;align-items:center;gap:14px}
-footer .by svg{height:30px;width:auto;display:block}
+footer{display:flex;align-items:center;height:40px;margin-top:24px;flex:none;font-size:25px;color:#8d8d96;font-weight:500}
 </style></head>
 <body class="{{CLASS}}">
 <div class="bar"></div>
 <svg class="mark" viewBox="26.94 81.285 221.498 221.498"><path d="{{SYMBOL}}"/></svg>
 <div class="card">
-<header><div class="brand"><svg viewBox="26.94 81.285 221.498 221.498"><path d="{{SYMBOL}}"/></svg>Infosec Live</div><div class="when">{{WHEN}}</div></header>
+<header><div class="brand">{{LOGO}}</div><div class="when">{{WHEN}}</div></header>
 <div class="sev">{{WORD}}<span class="score">{{SCORE}}/10</span></div>
 <h1>{{TITLE}}</h1>
 <div class="rule"></div>
 <div class="facts"><div><h2>Affected</h2><p>{{AFFECTED}}</p></div><div><h2>What to do</h2><p>{{ACTION}}</p></div></div>
-<footer><div>{{SOURCE}}</div><div class="by">by {{LOGO}}</div></footer>
+<footer>{{SOURCE}}</footer>
 </div>
 <script>
 // Make the text fit: the headline in 3 lines or fewer, then the two columns in the room that is left.
