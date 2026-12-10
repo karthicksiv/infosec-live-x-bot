@@ -326,6 +326,11 @@
    "done": true,
    "title": "HashiCorp confirms breach of HCP Terraform cloud, service suspended",
    "at": "2026-12-10T05:20:38Z"
+  },
+  "telegram:157": {
+   "done": true,
+   "title": "FortiManager and FortiAnalyzer auth bypass exploited in the wild (CVE-2026-147577)",
+   "at": "2026-12-10T12:21:40Z"
   }
  }
 }
