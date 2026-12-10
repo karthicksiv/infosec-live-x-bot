@@ -30,7 +30,7 @@ on:
         default: ""
 
 permissions:
-  contents: write   # the job saves state.json to the repo
+  contents: write   # the job saves state.json and the alert cards to the repo
   actions: write    # the job starts the next run
 
 # One run at a time, so that two runs never post the same alert.
@@ -61,12 +61,17 @@ jobs:
         run: |
           # Save the record of sent alerts to the repo after each check, so
           # that an alert is not sent again if a later step fails.
+          # The bot also saves each alert card to the repo before it sends
+          # the post, because IFTTT reads the image from the repo.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           save_state() {
             if [ -n "$(git status --porcelain state.json)" ]; then
-              git config user.name "github-actions[bot]"
-              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
               git add state.json
               git commit -q -m "Record posted alerts"
+              # Take in a push that someone made during this run. Without
+              # this, the record is not saved and the alert is sent again.
+              git pull -q --rebase
               git push -q
             fi
           }
@@ -92,6 +97,17 @@ jobs:
             save_state
           fi
           exit $rc
+
+      - name: Keep the cards of a dry run
+        # A dry run makes the cards but does not save them to the repo. They
+        # are in the run's "preview-cards" download for a few days.
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'dry-run' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: preview-cards
+          path: preview/
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Start the next run
         # A scheduled run or a watch run starts the next watch run, also when

@@ -7,33 +7,42 @@ An IFTTT Applet posts it to X. The bot does not use the X API.
 ## What it posts
 
 ```text
-🚨 CRITICAL 9/10: <ALERT TITLE IN CAPITAL LETTERS>
+🚨 CRITICAL 9/10: <alert title>
 
-<description>
+<description, one sentence in each paragraph>
 
 <source link>
 ```
 
+Each post also has an image, the alert card (1600 x 900).
+
 Example:
 
 ```text
-🟠 HIGH 8/10: HYPERLIQUID XMR1 DEPLOYER WALLET SUSPECTED COMPROMISE, ~$13.3M DUMPED
+🟠 HIGH 8/10: HashiCorp confirms breach of HCP Terraform cloud, service suspended
 
-The XMR1 (wrapped Monero) deployer wallet on Hyperliquid sent 5.2M XMR1 to a fresh address (0x1464dAcaCeB0d511f9964cDac5ebA50ea42220Bf), which sold it into the order book for ~13.3M USDC, crashing XMR1 from ~$494 to ~$1 in about 35 minutes, then bought ~7,467 ETH and bridged most of it to Ethereum. Flagged by Scam Sniffer and Lookonchain; no official issuer statement yet.
+HashiCorp found unauthorized access inside the HCP Terraform (Terraform Cloud) environment and suspended the service to contain it, days after its Dec 5 CI compromise in which secrets were stolen from 12 repos.
 
-www.lookonchain.com/feeds/83263
+Customer data impact is not yet known.
+
+status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W
 ```
 
 - 9 and 10 are CRITICAL (🚨), 7 and 8 are HIGH (🟠). An alert with a score
   below 7, or with no score, is not posted. To change the lowest score, add
   the repository variable `MIN_SCORE`.
-- The headline is the alert title in capital letters.
+- The headline is the alert title as written.
 - The description is the summary paragraph of the alert. The bot does not
-  rewrite it. The post has no AFFECTED line and no ACTION line.
+  rewrite it: it only starts a new paragraph at each sentence.
+- The card shows the severity, the title, and the Affected and Action lines
+  of the alert. `card.py` makes it with Chrome, which the GitHub runner has.
+  The bot saves the card to the folder `cards` in this repo and pushes it
+  before it sends the post, because IFTTT reads the image from a public
+  address. If the bot cannot make or save a card, the post gets the plain
+  card `card/plain.png`.
 - The link is the source link of the alert, with no `https://` in front.
   IFTTT replaces a link that starts with `https://` with its own `ift.tt`
-  short link. X makes a link from the address alone and shows a preview of
-  the page.
+  short link. X makes a link from the address alone.
 - In the headline and the description, the bot writes domains as
   `example[.]com`, so that X does not make them links.
 - The post is longer than 280 characters, so the X account needs X Premium.
@@ -43,7 +52,8 @@ www.lookonchain.com/feeds/83263
 1. Sign in to IFTTT and connect the X account that will post the alerts.
 2. Create an Applet:
    - If This: **Webhooks** > **Receive a web request**. Event name: `infosec_alert`.
-   - Then That: **X (Twitter)** > **Post a tweet**. Tweet text: `{{Value1}}` and nothing more.
+   - Then That: **X (Twitter)** > **Post a tweet with image**. Tweet text: `{{Value1}}` and
+     nothing more. Image URL: `{{Value2}}` and nothing more.
 3. Open https://ifttt.com/maker_webhooks and select **Documentation**. Copy the key.
 
 ## Run on GitHub Actions
@@ -53,7 +63,8 @@ The workflow is `.github/workflows/post-alerts.yml`.
 1. Add the repository secret `IFTTT_WEBHOOK_KEY` with the key from IFTTT
    (Settings > Secrets and variables > Actions).
 2. Start the workflow by hand (Actions > Post alerts to X > Run workflow) with
-   mode `dry-run`. It prints the posts for the three newest alerts.
+   mode `dry-run`. It prints the posts for the three newest alerts. The cards
+   are in the run's `preview-cards` download.
 3. Start it again with mode `post` and backfill `1`. It sends the newest alert.
    Check the post on X.
 4. To start the bot, add the repository variable `POSTING_ENABLED` with the
@@ -78,8 +89,8 @@ that match.
 The first live run records the alerts that are already on the channel and sends
 none of them, unless you set a backfill number.
 
-The workflow saves `state.json` to the repo after each run. This file is the
-record of sent alerts. Do not delete it: without it, the next run is a first
+The workflow saves `state.json` to the repo after each run, and each alert
+card to the folder `cards`. `state.json` is the record of sent alerts. Do not delete it: without it, the next run is a first
 run again.
 
 ## Run on your computer
@@ -88,7 +99,8 @@ run again.
 python3 bot.py
 ```
 
-This is a dry run. It sends nothing. To send, copy `.env.example` to `.env`,
+This is a dry run. It sends nothing. It writes the cards to the folder
+`preview` (Chrome must be installed). To send, copy `.env.example` to `.env`,
 add the key, and run `python3 bot.py --post`.
 
 ## When a post fails

@@ -12,15 +12,21 @@ IFTTT Applet. The Applet posts it to X.
 A post looks like this:
 
 ```text
-🟠 HIGH 8/10: HYPERLIQUID XMR1 DEPLOYER WALLET SUSPECTED COMPROMISE, ~$13.3M DUMPED
+🟠 HIGH 8/10: HashiCorp confirms breach of HCP Terraform cloud, service suspended
 
-The XMR1 (wrapped Monero) deployer wallet on Hyperliquid sent 5.2M XMR1 to a fresh address (0x1464dAcaCeB0d511f9964cDac5ebA50ea42220Bf), which sold it into the order book for ~13.3M USDC, crashing XMR1 from ~$494 to ~$1 in about 35 minutes, then bought ~7,467 ETH and bridged most of it to Ethereum. Flagged by Scam Sniffer and Lookonchain; no official issuer statement yet.
+HashiCorp found unauthorized access inside the HCP Terraform (Terraform Cloud) environment and suspended the service to contain it, days after its Dec 5 CI compromise in which secrets were stolen from 12 repos.
 
-www.lookonchain.com/feeds/83263
+Customer data impact is not yet known.
+
+status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W
 ```
 
-The headline, the description and the link come from the alert. The bot posts
-alerts with a score of 7 or higher: 9 and 10 are CRITICAL (🚨), 7 and 8 are
-HIGH (🟠).
+Each post has an image, the alert card:
+
+![An alert card](docs/card-example.png)
+
+The headline, the description, the link and the text on the card come from
+the alert. The bot posts alerts with a score of 7 or higher: 9 and 10 are
+CRITICAL (🚨), 7 and 8 are HIGH (🟠).
 
 To set up the bot or run it yourself, see [SETUP.md](SETUP.md).

@@ -4,3 +4,6 @@
 __pycache__/
 *.tmp
 .DS_Store
+
+# Cards from a dry run.
+preview/

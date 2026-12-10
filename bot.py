@@ -6,16 +6,18 @@ for each new alert, and sends the post to IFTTT. An IFTTT Applet then posts it
 to X. The channel has an alert as soon as it is published. The RSS feed has
 the same alert later, sometimes hours later, so the bot does not read it.
 
-    🚨 CRITICAL 9/10: <ALERT TITLE IN CAPITAL LETTERS>
+    🚨 CRITICAL 9/10: <alert title>
 
-    <description from the alert>
+    <description from the alert, one sentence in each paragraph>
 
     <source link>
 
+Each post has an image, the alert card (card.py). The card shows the title
+and the Affected and Action lines of the alert.
+
 9 and 10 are CRITICAL (🚨), 7 and 8 are HIGH (🟠). An alert with a score below
-7, or with no score, is not posted. The description is the summary paragraph
-of the alert, with no AFFECTED line and no ACTION line. The post is longer
-than 280 characters, so the X account needs X Premium.
+7, or with no score, is not posted. The post is longer than 280 characters,
+so the X account needs X Premium.
 
   python3 bot.py                      Dry run. Prints the posts. Sends nothing.
   python3 bot.py --post               Sends the new alerts to IFTTT.
@@ -27,7 +29,8 @@ On the first live run the bot records the alerts that are already on the page
 and sends none of them. Without this rule it would post 20 old alerts at once.
 
 Settings come from the environment, or from a .env file next to this script.
-See .env.example. The script uses only the Python standard library.
+See .env.example. The script uses only the Python standard library, and
+Chrome to make the image.
 """
 
 import argparse
@@ -35,6 +38,7 @@ import html
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import unicodedata
@@ -42,6 +46,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+
+import card
 
 HERE = Path(__file__).resolve().parent
 USER_AGENT = "infosec-live-x-bot/1.0"
@@ -151,13 +157,17 @@ def with_full_stop(text):
 # ---------------------------------------------------------------- alerts
 
 class Alert:
-    def __init__(self, guid, title, score, summary, link, published):
+    def __init__(self, guid, title, score, summary, link, published, raw_title="", affected="", action=""):
         self.guid = guid
         self.title = title
         self.score = score          # 1 to 10, or None
         self.summary = summary
         self.link = link
         self.published = published
+        # For the card. An image has no links, so these keep the words as written.
+        self.raw_title = raw_title or title
+        self.affected = affected
+        self.action = action
 
 
 def fetch(url):
@@ -195,6 +205,7 @@ def parse_channel(page_bytes):
         lines = re.split(r"<br\s*/?>", text.group(1))
         title = clean(lines[0])
         score, link, summary = None, "", []
+        facts = {"affected": "", "action": ""}
         for line in lines[1:]:
             para = clean(line)
             low = para.lower()
@@ -205,8 +216,11 @@ def parse_channel(page_bytes):
             elif low.startswith("http"):
                 href = HREF.search(line)   # an https link only
                 link = link or (html.unescape(href.group(1)) if href else "")
-            elif para and not low.startswith(("affected:", "action:")) and "share the channel" not in low:
-                summary.append(para)   # the post does not use the other lines
+            elif low.startswith(("affected:", "action:")):
+                name, _, value = para.partition(":")
+                facts[name.lower()] = value.strip()   # the card shows these two lines
+            elif para and "share the channel" not in low:
+                summary.append(para)
         if title:
             alerts.append(Alert(
                 guid="telegram:" + number,
@@ -215,30 +229,36 @@ def parse_channel(page_bytes):
                 summary=sanitize(" ".join(summary)),
                 link=link,
                 published=when[-1] if when else "",
+                raw_title=title,
+                affected=facts["affected"],
+                action=facts["action"],
             ))
     return alerts
 
 
 # ---------------------------------------------------------------- posts
 
-def severity_label(score):
-    """The first words of the post: a mark, a severity word and the score.
+def severity(score):
+    """The mark and the severity word of a score.
 
     9 and 10 are CRITICAL, 7 and 8 are HIGH, 4 to 6 are MEDIUM, 1 to 3 are LOW.
     The bot posts only scores of MIN_SCORE (7) or higher, so the last two
     appear only if MIN_SCORE is set lower.
     """
+    if score >= 9:
+        return SIREN, "CRITICAL"
+    if score >= 7:
+        return ORANGE, "HIGH"
+    if score >= 4:
+        return YELLOW, "MEDIUM"
+    return GREEN, "LOW"
+
+
+def severity_label(score):
+    """The first words of the post: a mark, a severity word and the score."""
     if score is None:
         return "ALERT"
-    if score >= 9:
-        mark, word = SIREN, "CRITICAL"
-    elif score >= 7:
-        mark, word = ORANGE, "HIGH"
-    elif score >= 4:
-        mark, word = YELLOW, "MEDIUM"
-    else:
-        mark, word = GREEN, "LOW"
-    return "%s %s %d/10" % (mark, word, score)
+    return "%s %s %d/10" % (severity(score) + (score,))
 
 
 def shorten(text, room):
@@ -252,31 +272,100 @@ def shorten(text, room):
     return cut.rstrip(",:;") + ELLIPSIS
 
 
+NOT_AN_END = ("vs.", "e.g.", "i.e.", "etc.", "inc.", "ltd.", "no.", "u.s.", "approx.")
+
+
+def sentences(text):
+    """Split the description into its sentences. The words do not change."""
+    parts, start = [], 0
+    for gap in re.finditer(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(\[])", text):
+        last = text[start:gap.start()].split(" ")[-1].lower()
+        if last in NOT_AN_END or re.fullmatch(r"[a-z]\.", last):
+            continue   # an abbreviation or an initial, not the end of a sentence
+        parts.append(text[start:gap.start()])
+        start = gap.end()
+    parts.append(text[start:])
+    return [part for part in parts if part]
+
+
 def build_post(alert):
-    """The post: the headline in capital letters, the description, the source link.
+    """The post: the label and the headline, the description, the source link.
 
-        🚨 CRITICAL 9/10: <ALERT TITLE IN CAPITAL LETTERS>
+        🚨 CRITICAL 9/10: <alert title>
 
-        <description>
+        <description, one sentence in each paragraph>
 
         <source link>
 
-    The description is the summary paragraph of the alert. The bot does
-    not rewrite it. The post is longer than 280 characters, so the X account
-    needs X Premium. If the post is longer than POST_CHARS, the description
-    is cut at a word.
+    The description is the summary paragraph of the alert. The bot does not
+    rewrite it: it only starts a new paragraph at each sentence. The post is
+    longer than 280 characters, so the X account needs X Premium. If the post
+    is longer than POST_CHARS, the description is cut at a word.
     """
-    head = "%s: %s" % (severity_label(alert.score), alert.title.upper())
+    head = "%s: %s" % (severity_label(alert.score), alert.title)
     # The link goes out with no "https://". IFTTT replaces a link that starts
     # with "https://" with its own ift.tt short link. X makes a link from the
     # address alone and shows it in the same way.
     link = re.sub(r"^https://", "", alert.link)
     tail = "\n\n" + link if link else ""
     body = alert.summary
-    room = POST_CHARS - xlen(head + tail) - 2
+    room = POST_CHARS - xlen(head + tail) - 40   # 40: the empty lines between the paragraphs
     if body and xlen(body) > room:
         body = shorten(body, room)
+    body = "\n\n".join(sentences(body))
     return head + ("\n\n" + body if body else "") + tail
+
+
+# ---------------------------------------------------------------- card
+
+def raw_base():
+    """The public address of the files in this repo."""
+    repo = os.environ.get("GITHUB_REPOSITORY") or "karthicksiv/infosec-live-x-bot"
+    return "https://raw.githubusercontent.com/%s/main" % repo
+
+
+def git(*args):
+    subprocess.run(["git", "-C", str(HERE)] + list(args), check=True, capture_output=True, timeout=60)
+
+
+def wait_for(address):
+    """Wait until the image is at its public address. GitHub needs a few seconds after a push."""
+    for _ in range(12):
+        try:
+            if fetch(address)[:4] == b"\x89PNG":
+                return
+        except OSError:   # not there yet, or no answer
+            pass
+        time.sleep(5)
+    raise OSError("the image is not at %s" % address)
+
+
+def make_card(alert, publish):
+    """Make the image of this alert and return its address.
+
+    IFTTT reads the image from a public address, so a live run saves the image
+    to the repo (folder cards) and pushes it before it sends the post. If a
+    step fails, the post gets the plain card: an alert must go out, with or
+    without its own image. A dry run writes the image to the folder preview.
+    """
+    # shortcut: each card (about 170 KB) stays in the repo's history; move the
+    # cards to another store when the repo comes near 1 GB.
+    name = alert.guid.rpartition(":")[2] + ".png"
+    folder = HERE / ("cards" if publish else "preview")
+    try:
+        card.render(alert, severity(alert.score)[1], folder / name)
+        if not publish:
+            return str(folder / name)
+        git("add", "cards/" + name)
+        if subprocess.run(["git", "-C", str(HERE), "diff", "--cached", "--quiet"]).returncode:
+            git("commit", "-q", "-m", "Add alert card " + name)
+        git("push", "-q")
+        address = raw_base() + "/cards/" + name
+        wait_for(address)
+        return address
+    except (card.CardError, subprocess.SubprocessError, OSError) as error:
+        print("No card for this alert (%s). The post gets the plain card." % error)
+        return raw_base() + "/card/plain.png"
 
 
 # ---------------------------------------------------------------- IFTTT
@@ -291,8 +380,10 @@ class PostError(Exception):
         return self.status is None or self.status in (401, 403, 429) or self.status >= 500
 
 
-def send_to_ifttt(text, key, event, api_base):
-    """Send one post to the IFTTT Webhooks trigger. The Applet posts {{Value1}} to X.
+def send_to_ifttt(text, image, key, event, api_base):
+    """Send one post to the IFTTT Webhooks trigger.
+
+    The Applet posts {{Value1}} to X as the text and {{Value2}} as the image.
 
     IFTTT answers when it has the request and posts to X after that. This call
     cannot tell if the post reached X. The Applet's activity log in IFTTT shows it.
@@ -301,7 +392,7 @@ def send_to_ifttt(text, key, event, api_base):
         api_base.rstrip("/"), urllib.parse.quote(event, safe=""), urllib.parse.quote(key, safe=""))
     request = urllib.request.Request(
         url,
-        data=json.dumps({"value1": text}).encode("utf-8"),
+        data=json.dumps({"value1": text, "value2": image}).encode("utf-8"),
         method="POST",
         headers={"Content-Type": "application/json", "User-Agent": USER_AGENT},
     )
@@ -399,6 +490,7 @@ def main():
             if not too_low:
                 print("--- post (%d/%d)" % (xlen(post), POST_CHARS))
                 print(post)
+                print("--- card: %s" % make_card(alert, publish=False))
             continue
 
         record = known.setdefault(alert.guid, {"done": False})
@@ -409,7 +501,7 @@ def main():
             save_state(state_path, state)
             continue
         try:
-            send_to_ifttt(post, key, event, api_base)
+            send_to_ifttt(post, make_card(alert, publish=True), key, event, api_base)
             time.sleep(1)
         except PostError as error:
             failed += 1
