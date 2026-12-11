@@ -351,6 +351,11 @@
    "done": true,
    "title": "Ledger Taproot (bc1p) addresses being drained on devices below Ledger OS 2.6.0",
    "at": "2026-12-11T00:18:59Z"
+  },
+  "telegram:162": {
+   "done": true,
+   "title": "Primal Web Nostr worm drains connected Lightning wallets and steals keys",
+   "at": "2026-12-11T01:26:54Z"
   }
  }
 }
