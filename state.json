@@ -356,6 +356,16 @@
    "done": true,
    "title": "Primal Web Nostr worm drains connected Lightning wallets and steals keys",
    "at": "2026-12-11T01:26:54Z"
+  },
+  "telegram:163": {
+   "done": true,
+   "title": "Vite dev server CVE-2026-140097 exploited in the wild",
+   "at": "2026-12-11T05:27:38Z"
+  },
+  "telegram:164": {
+   "done": true,
+   "title": "AI Hulud worm poisons AI agent configs across hundreds of GitHub repositories",
+   "at": "2026-12-11T05:27:42Z"
   }
  }
 }
