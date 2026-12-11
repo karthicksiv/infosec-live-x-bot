@@ -346,6 +346,11 @@
    "done": true,
    "title": "Microsoft IIS zero-day CVE-2026-105519 exploited, emergency patch out",
    "at": "2026-12-10T20:24:32Z"
+  },
+  "telegram:161": {
+   "done": true,
+   "title": "Ledger Taproot (bc1p) addresses being drained on devices below Ledger OS 2.6.0",
+   "at": "2026-12-11T00:18:59Z"
   }
  }
 }
