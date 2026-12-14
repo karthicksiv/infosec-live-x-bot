@@ -376,6 +376,11 @@
    "done": true,
    "title": "Etherscan breached via NemesIIS and IIS2Bleed IIS flaws",
    "at": "2026-12-14T10:20:52Z"
+  },
+  "telegram:167": {
+   "done": true,
+   "title": "Unpatched iOS zero-day hotd0g lets any app read other apps' files, wallet data at risk",
+   "at": "2026-12-14T11:20:32Z"
   }
  }
 }
