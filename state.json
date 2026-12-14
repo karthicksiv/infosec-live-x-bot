@@ -371,6 +371,11 @@
    "done": true,
    "title": "Hylo (Solana) drained of ~$5.19M via hyloSOL exchange-rate manipulation",
    "at": "2026-12-12T05:21:46Z"
+  },
+  "telegram:166": {
+   "done": true,
+   "title": "Etherscan breached via NemesIIS and IIS2Bleed IIS flaws",
+   "at": "2026-12-14T10:20:52Z"
   }
  }
 }
