@@ -386,6 +386,16 @@
    "done": true,
    "title": "Citrix NetScaler SVM auth bypass CVE-2026-141110 exploited by AI agent",
    "at": "2026-12-15T13:23:15Z"
+  },
+  "telegram:169": {
+   "done": true,
+   "title": "VMware vCenter auth bypass CVE-2026-123903 now exploited in the wild",
+   "at": "2026-12-15T18:24:02Z"
+  },
+  "telegram:170": {
+   "done": true,
+   "title": "ONLYOFFICE Workspace unauthenticated RCE CVE-2026-142119 exploited",
+   "at": "2026-12-15T18:24:06Z"
   }
  }
 }
