@@ -381,6 +381,11 @@
    "done": true,
    "title": "Unpatched iOS zero-day hotd0g lets any app read other apps' files, wallet data at risk",
    "at": "2026-12-14T11:20:32Z"
+  },
+  "telegram:168": {
+   "done": true,
+   "title": "Citrix NetScaler SVM auth bypass CVE-2026-141110 exploited by AI agent",
+   "at": "2026-12-15T13:23:15Z"
   }
  }
 }
