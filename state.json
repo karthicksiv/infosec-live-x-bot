@@ -406,6 +406,11 @@
    "done": true,
    "title": "SAP NetWeaver CVSS 10.0 SAML auth bypass (CVE-2026-120017) now exploited in the wild",
    "at": "2026-12-16T11:20:05Z"
+  },
+  "telegram:173": {
+   "done": true,
+   "title": "Redis CI compromise: hijacked engineer accounts dumped secrets, package-signing key may be exposed",
+   "at": "2026-12-16T13:27:38Z"
   }
  }
 }
