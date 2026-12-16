@@ -426,6 +426,11 @@
    "done": true,
    "title": "Initia L1 halted after MoveVM address-impersonation exploit drains about $3.5M USDC",
    "at": "2026-12-16T17:25:00Z"
+  },
+  "telegram:177": {
+   "done": true,
+   "title": "Dirty Wrap: Linux kTLS bug gives any local user root, public exploit",
+   "at": "2026-12-16T19:21:34Z"
   }
  }
 }
