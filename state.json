@@ -396,6 +396,11 @@
    "done": true,
    "title": "ONLYOFFICE Workspace unauthenticated RCE CVE-2026-142119 exploited",
    "at": "2026-12-15T18:24:06Z"
+  },
+  "telegram:171": {
+   "done": true,
+   "title": "Chrome 159 security update fixes 236 flaws, 22 rated Critical",
+   "at": "2026-12-16T00:21:44Z"
   }
  }
 }
