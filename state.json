@@ -401,6 +401,11 @@
    "done": true,
    "title": "Chrome 159 security update fixes 236 flaws, 22 rated Critical",
    "at": "2026-12-16T00:21:44Z"
+  },
+  "telegram:172": {
+   "done": true,
+   "title": "SAP NetWeaver CVSS 10.0 SAML auth bypass (CVE-2026-120017) now exploited in the wild",
+   "at": "2026-12-16T11:20:05Z"
   }
  }
 }
