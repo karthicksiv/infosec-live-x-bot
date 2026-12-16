@@ -411,6 +411,11 @@
    "done": true,
    "title": "Redis CI compromise: hijacked engineer accounts dumped secrets, package-signing key may be exposed",
    "at": "2026-12-16T13:27:38Z"
+  },
+  "telegram:174": {
+   "done": true,
+   "title": "FortiWeb CVE-2026-142383 auth bypass now exploited to plant admins and steal TLS keys",
+   "at": "2026-12-16T16:25:00Z"
   }
  }
 }
