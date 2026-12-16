@@ -416,6 +416,16 @@
    "done": true,
    "title": "FortiWeb CVE-2026-142383 auth bypass now exploited to plant admins and steal TLS keys",
    "at": "2026-12-16T16:25:00Z"
+  },
+  "telegram:175": {
+   "done": true,
+   "title": "Cisco ASA/FTD VPN web server RCE CVE-2026-131524 (CVSS 10) exploited in the wild",
+   "at": "2026-12-16T17:24:57Z"
+  },
+  "telegram:176": {
+   "done": true,
+   "title": "Initia L1 halted after MoveVM address-impersonation exploit drains about $3.5M USDC",
+   "at": "2026-12-16T17:25:00Z"
   }
  }
 }
