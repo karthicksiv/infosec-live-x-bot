@@ -446,6 +446,16 @@
    "done": true,
    "title": "Node.js 26 JSON.parse memory corruption allows unauthenticated RCE (CVE-2026-143945)",
    "at": "2026-12-17T20:20:23Z"
+  },
+  "telegram:181": {
+   "done": true,
+   "title": "PingAM self-service registration privilege escalation exploited in the wild (CVE-2026-133146)",
+   "at": "2026-12-17T21:23:13Z"
+  },
+  "telegram:182": {
+   "done": true,
+   "title": "Chrome 159.0.8154.112 fixes critical FileAPI use-after-free (CVE-2026-155242)",
+   "at": "2026-12-17T21:23:16Z"
   }
  }
 }
