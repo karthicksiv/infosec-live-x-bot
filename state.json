@@ -456,6 +456,16 @@
    "done": true,
    "title": "Chrome 159.0.8154.112 fixes critical FileAPI use-after-free (CVE-2026-155242)",
    "at": "2026-12-17T21:23:16Z"
+  },
+  "telegram:183": {
+   "done": true,
+   "title": "Acronis Backup plugin for cPanel & WHM LPE flaws exploited in the wild (CVE-2026-152070, CVE-2026-152079)",
+   "at": "2026-12-17T22:30:00Z"
+  },
+  "telegram:184": {
+   "done": true,
+   "title": "SonicWall SMA 1000 critical REST API auth bypass with suspected exploitation (CVE-2026-152654)",
+   "at": "2026-12-17T22:30:03Z"
   }
  }
 }
