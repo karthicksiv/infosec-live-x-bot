@@ -441,6 +441,11 @@
    "done": true,
    "title": "Barracuda ESG zero-day exploited for unauthenticated root (CVE-2026-151754)",
    "at": "2026-12-17T07:21:56Z"
+  },
+  "telegram:180": {
+   "done": true,
+   "title": "Node.js 26 JSON.parse memory corruption allows unauthenticated RCE (CVE-2026-143945)",
+   "at": "2026-12-17T20:20:23Z"
   }
  }
 }
