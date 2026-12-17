@@ -431,6 +431,16 @@
    "done": true,
    "title": "Dirty Wrap: Linux kTLS bug gives any local user root, public exploit",
    "at": "2026-12-16T19:21:34Z"
+  },
+  "telegram:178": {
+   "done": true,
+   "title": "Drupal core JSON:API flaw exploited in the wild (CVE-2026-154269)",
+   "at": "2026-12-17T07:21:52Z"
+  },
+  "telegram:179": {
+   "done": true,
+   "title": "Barracuda ESG zero-day exploited for unauthenticated root (CVE-2026-151754)",
+   "at": "2026-12-17T07:21:56Z"
   }
  }
 }
