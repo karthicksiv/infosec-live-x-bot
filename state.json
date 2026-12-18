@@ -476,6 +476,11 @@
    "done": true,
    "title": "Mitel MiCollab and MiVB SVI: 8 CVEs confirmed exploited (MISA-2026-0015)",
    "at": "2026-12-18T01:27:27Z"
+  },
+  "telegram:187": {
+   "done": true,
+   "title": "Gala bridge exploit mints unauthorized GALA and drains bridge assets",
+   "at": "2026-12-18T21:20:18Z"
   }
  }
 }
