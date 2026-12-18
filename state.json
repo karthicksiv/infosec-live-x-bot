@@ -466,6 +466,16 @@
    "done": true,
    "title": "SonicWall SMA 1000 critical REST API auth bypass with suspected exploitation (CVE-2026-152654)",
    "at": "2026-12-17T22:30:21Z"
+  },
+  "telegram:185": {
+   "done": true,
+   "title": "ServiceNow AI Platform unauthenticated sandbox escape exploited (CVE-2026-138442)",
+   "at": "2026-12-18T01:27:23Z"
+  },
+  "telegram:186": {
+   "done": true,
+   "title": "Mitel MiCollab and MiVB SVI: 8 CVEs confirmed exploited (MISA-2026-0015)",
+   "at": "2026-12-18T01:27:27Z"
   }
  }
 }
