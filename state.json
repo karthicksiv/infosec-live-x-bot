@@ -486,6 +486,11 @@
    "done": true,
    "title": "FBI: North Korea's fake \"CITA Lab\" code-review tests target crypto DevOps staff",
    "at": "2026-12-19T17:19:19Z"
+  },
+  "telegram:189": {
+   "done": true,
+   "title": "PHP mysqlnd GB18030 escaping bypass reportedly exploited (CVE-2026-151070)",
+   "at": "2026-12-20T02:23:22Z"
   }
  }
 }
